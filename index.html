@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>LOVE.exe | Göksü ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --pink: #ff38a8;
+    --purple: #a855f7;
+    --cyan: #51e5ff;
+    --bg: #090611;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 20%, #a855f722, transparent 40%),
+        radial-gradient(ellipse at 80% 70%, #ff38a822, transparent 40%),
+        radial-gradient(ellipse at 50% 100%, #3620a822, transparent 50%);
+    z-index: -2;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+    color: var(--pink);
+    opacity: 0;
+    animation: rise linear infinite;
+    text-shadow: 0 0 15px var(--pink);
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .7; }
+    85% { opacity: .5; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.game {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    width: 100%;
+    max-width: 470px;
+    padding: 35px 25px;
+    background: rgba(18, 12, 32, .88);
+    border: 1px solid #ff38a866;
+    border-radius: 25px;
+    box-shadow:
+        0 0 25px #ff38a822,
+        0 0 80px #a855f711,
+        inset 0 0 25px #a855f70a;
+    text-align: center;
+    backdrop-filter: blur(15px);
+    position: relative;
+    z-index: 3;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+}
+
+.status {
+    color: #42ffb0;
+}
+
+.logo {
+    margin: 28px 0 15px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: var(--pink);
+    text-shadow: 0 0 15px var(--pink);
+}
+
+.heart {
+    font-size: 85px;
+    margin: 15px 0;
+    display: inline-block;
+    filter: drop-shadow(0 0 15px #ff38a8);
+    animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 6vw, 32px);
+    color: white;
+    text-shadow: 0 0 15px var(--pink);
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 2;
+    color: #c8b8dc;
+    margin: 15px 0;
+}
+
+.question {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ff9bd4;
+    margin: 25px 0 20px;
+    text-shadow: 0 0 12px #ff38a866;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    border: none;
+    font-weight: 700;
+    transition: .25s;
+    touch-action: manipulation;
+}
+
+.yes {
+    color: white;
+    background: linear-gradient(135deg, #ff38a8, #a855f7);
+    padding: 15px 28px;
+    border-radius: 12px;
+    font-size: 15px;
+    box-shadow: 0 0 20px #ff38a866;
+    animation: yesGlow 1.8s infinite alternate;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #ff38a8;
+}
+
+@keyframes yesGlow {
+    to { box-shadow: 0 0 30px #ff38a8; }
+}
+
+.no {
+    color: #d9cce8;
+    background: #282039;
+    border: 1px solid #a855f788;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.no:hover {
+    border-color: var(--pink);
+}
+
+.footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #ffffff12;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8d7aab;
+}
+
+.arena {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.arena button {
+    position: absolute;
+    pointer-events: auto;
+    white-space: nowrap;
+}
+
+.arena .yes {
+    padding: 12px 19px;
+    font-size: 13px;
+}
+
+.arena .no {
+    padding: 11px 17px;
+    font-size: 13px;
+    background: #20152f;
+}
+
+.popup {
+    position: fixed;
+    z-index: 15;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    background: #21122e;
+    color: #ff8dce;
+    border: 1px solid var(--pink);
+    box-shadow: 0 0 25px #ff38a855;
+    border-radius: 12px;
+    padding: 13px 20px;
+    text-align: center;
+    width: max-content;
+    max-width: 90%;
+    font-size: 13px;
+    animation: popup .3s;
+}
+
+@keyframes popup {
+    from { opacity: 0; transform: translate(-50%, -15px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.win {
+    display: none;
+}
+
+.win h1 {
+    color: #ff65bc;
+    margin: 20px 0;
+}
+
+.win .description {
+    color: #f0d8ed;
+}
+
+.winHeart {
+    font-size: 95px;
+    filter: drop-shadow(0 0 25px var(--pink));
+    animation: heartbeat 1s infinite;
+}
+
+.progress {
+    height: 4px;
+    background: #30223e;
+    border-radius: 10px;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    box-shadow: 0 0 15px var(--pink);
+}
+
+@media(max-width: 500px) {
+    .game {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 25px 17px;
+        border-radius: 20px;
+    }
+
+    .heart {
+        font-size: 70px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .question {
+        font-size: 16px;
+    }
+
+    .buttons {
+        gap: 10px;
+    }
+
+    .yes, .no {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+
+    .logo {
+        margin-top: 20px;
+    }
+
+    .arena .yes {
+        font-size: 11px;
+        padding: 11px 13px;
+    }
+
+    .arena .no {
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<main class="game">
+
+    <section class="card" id="card">
+
+        <div id="mainScreen">
+
+            <div class="topbar">
+                <span>LOVE.exe</span>
+                <span class="status">● SYSTEM ONLINE</span>
+            </div>
+
+            <div class="logo">SPECIAL MESSAGE FOR GÖKSÜ</div>
+
+            <div class="heart">💗</div>
+
+            <h1>GÖKSÜ...</h1>
+
+            <p class="description">
+                Bazen insan en değer verdiği kişiyi
+                istemeden üzebiliyor.
+                <br><br>
+                Belki her şeyi doğru yapamadım
+                ama seni kırmak hiçbir zaman istemedim.
+                <br><br>
+                Sana küçük bir sürpriz hazırladım.
+                Çünkü gönlünü kazanmak istiyorum. ❤️
+            </p>
+
+            <div class="question">
+                BENİ AFFEDER MİSİN? 🥺
+            </div>
+
+            <div class="buttons">
+                <button class="yes" onclick="winGame()">
+                    EVET ❤️
+                </button>
+
+                <button class="no" id="mainNo">
+                    HAYIR 🙈
+                </button>
+            </div>
+
+            <div class="progress">
+                <span></span>
+            </div>
+
+            <div class="footer">
+                MADE WITH LOVE • FOR GÖKSÜ
+            </div>
+
+        </div>
+
+        <div class="win" id="winScreen">
+
+            <div class="topbar">
+                <span>LOVE.exe</span>
+                <span class="status">● MISSION COMPLETE</span>
+            </div>
+
+            <div class="logo">CONGRATULATIONS!</div>
+
+            <div class="winHeart">❤️</div>
+
+            <h1>BAŞARDIK GÖKSÜ!</h1>
+
+            <p class="description">
+                Dünyanın en güzel haberi bu! 🥹
+                <br><br>
+                Beni affettiğin için teşekkür ederim.
+                <br>
+                Sana verdiğim değeri her zaman
+                hissettirmek istiyorum.
+                <br><br>
+                İyi ki varsın Göksü.
+                <br>
+                Seni gülümsetmek en güzel görevim. 💗
+            </p>
+
+            <div class="logo">
+                YOU ARE MY FAVORITE PERSON
+            </div>
+
+            <div class="footer">
+                END OF GAME • BEGINNING OF US
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div class="arena" id="arena"></div>
+
+<script>
+
+const arena = document.getElementById("arena");
+
+let escapeCount = 0;
+let yesCount = 0;
+
+const messages = [
+    "Göksü, kalbim cevap bekliyor... 🥺",
+    "Biraz daha düşünsen? 💗",
+    "Sana çok güzel bir özür borçluyum.",
+    "Bu kadar kolay pes etmek yok! 😂",
+    "Kalbim senin cevabını bekliyor ❤️",
+    "Seni üzmek istememiştim...",
+    "Son bir kez düşün Göksü? 🥹"
+];
+
+// Arka plan parçacıkları
+function createParticles() {
+    const container = document.getElementById("particles");
+
+    for (let i = 0; i < 22; i++) {
+        const p = document.createElement("div");
+        p.className = "particle";
+        p.textContent = ["♡", "✦", "♥", "✧"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        p.style.left = Math.random() * 100 + "%";
+        p.style.fontSize = (12 + Math.random() * 20) + "px";
+        p.style.animationDuration = (5 + Math.random() * 8) + "s";
+        p.style.animationDelay = (Math.random() * 8) + "s";
+
+        container.appendChild(p);
+    }
+}
+
+createParticles();
+
+// Mesaj gösterme
+function showMessage() {
+    const old = document.querySelector(".popup");
+    if (old) old.remove();
+
+    const popup = document.createElement("div");
+    popup.className = "popup";
+
+    popup.textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => popup.remove(), 1800);
+}
+
+// Hayır butonunu kaçır
+function escapeButton(btn) {
+
+    const margin = 10;
+
+    const maxX = Math.max(
+        margin,
+        window.innerWidth - btn.offsetWidth - margin
+    );
+
+    const maxY = Math.max(
+        margin,
+        window.innerHeight - btn.offsetHeight - margin
+    );
+
+    const x = margin + Math.random() * (maxX - margin);
+    const y = margin + Math.random() * (maxY - margin);
+
+    btn.style.position = "fixed";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+
+    escapeCount++;
+
+    if (escapeCount % 2 === 0) {
+        showMessage();
+    }
+}
+
+const mainNo = document.getElementById("mainNo");
+
+mainNo.addEventListener("pointerenter", e => {
+    if (e.pointerType === "mouse") {
+        escapeButton(mainNo);
+    }
+});
+
+mainNo.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse") {
+        e.preventDefault();
+        escapeButton(mainNo);
+    }
+});
+
+// Ekranın çevresinde ek butonlar
+function createExtraButtons() {
+
+    const positions = [
+        [3, 12],
+        [76, 15],
+        [4, 78],
+        [77, 80]
+    ];
+
+    positions.forEach((pos, index) => {
+
+        const yes = document.createElement("button");
+
+        yes.className = "yes";
+        yes.textContent = "EVET ❤️";
+        yes.style.left = pos[0] + "vw";
+        yes.style.top = pos[1] + "vh";
+
+        yes.addEventListener("click", winGame);
+
+        arena.appendChild(yes);
+
+        const no = document.createElement("button");
+
+        no.className = "no";
+        no.textContent = "HAYIR 🙈";
+        no.style.left = Math.min(pos[0] + 8, 85) + "vw";
+        no.style.top = Math.min(pos[1] + 7, 88) + "vh";
+
+        no.addEventListener("pointerenter", e => {
+            if (e.pointerType === "mouse") {
+                escapeButton(no);
+            }
+        });
+
+        no.addEventListener("pointerdown", e => {
+            if (e.pointerType !== "mouse") {
+                e.preventDefault();
+                escapeButton(no);
+            }
+        });
+
+        arena.appendChild(no);
+    });
+}
+
+createExtraButtons();
+
+// Kalp yağmuru
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "particle";
+    heart.style.position = "fixed";
+    heart.style.bottom = "-30px";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 35) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+    heart.textContent = [
+        "❤️", "💗", "💕", "💖", "💘", "✨", "🌹"
+    ][Math.floor(Math.random() * 7)];
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6500);
+}
+
+// Kazanma ekranı
+function winGame() {
+
+    document.getElementById("mainScreen").style.display = "none";
+    document.getElementById("winScreen").style.display = "block";
+
+    arena.innerHTML = "";
+
+    document.getElementById("particles").innerHTML = "";
+
+    document.body.style.background =
+        "radial-gradient(ellipse at center, #431344, #090611 75%)";
+
+    let count = 0;
+
+    const rain = setInterval(() => {
+        createHeart();
+        count++;
+
+        if (count >= 100) {
+            clearInterval(rain);
+        }
+    }, 60);
+}
+
+</script>
+
+</body>
+</html>
